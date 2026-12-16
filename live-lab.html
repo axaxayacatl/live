@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -30,6 +29,7 @@ body {
 }
 
 button { font: inherit; cursor: pointer; }
+
 ::selection { background: white; color: black; }
 
 .page {
@@ -168,7 +168,9 @@ header, footer {
   line-height: 2;
 }
 
-.vote-section { padding: 65px 30px 75px; }
+.vote-section {
+  padding: 65px 30px 75px;
+}
 
 .vote-top {
   display: flex;
@@ -215,7 +217,7 @@ header, footer {
 }
 
 .weapon {
-  --weapon-color: white;
+  --weapon-color: #fff;
   appearance: none;
   background: #050505;
   border: 1px solid #444;
@@ -225,50 +227,48 @@ header, footer {
   min-height: 185px;
   position: relative;
   transition: .18s ease;
-  overflow: hidden;
 }
 
-.weapon:nth-child(1) { --weapon-color: #FF65B7; }
-.weapon:nth-child(2) { --weapon-color: #B58AFF; }
-.weapon:nth-child(3) { --weapon-color: #FF754B; }
-.weapon:nth-child(4) { --weapon-color: #6CEBFF; }
+.weapon[data-choice="DAGGER"] {
+  --weapon-color: #FF65B7;
+}
 
-.weapon::before {
-  content: "";
-  position: absolute;
-  inset: auto 0 0;
-  height: 3px;
-  background: var(--weapon-color);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform .2s ease;
+.weapon[data-choice="AXE"] {
+  --weapon-color: #B58AFF;
+}
+
+.weapon[data-choice="BLOWTORCH"] {
+  --weapon-color: #FF754B;
+}
+
+.weapon[data-choice="SWORD"] {
+  --weapon-color: #6CEBFF;
 }
 
 .weapon:hover {
   border-color: var(--weapon-color);
-  background: #101010;
+  background: #111;
   transform: translateY(-3px);
-}
-
-.weapon:hover::before,
-.weapon[aria-pressed="true"]::before {
-  transform: scaleX(1);
+  box-shadow: 0 0 22px color-mix(in srgb, var(--weapon-color) 22%, transparent);
 }
 
 .weapon[aria-pressed="true"] {
-  border-color: var(--weapon-color);
-  background: #111;
-  box-shadow: inset 0 0 35px color-mix(in srgb, var(--weapon-color) 12%, transparent);
+  background: color-mix(in srgb, var(--weapon-color) 13%, #050505);
+  border: 2px solid var(--weapon-color);
+  color: var(--weapon-color);
+  box-shadow:
+    0 0 12px color-mix(in srgb, var(--weapon-color) 35%, transparent),
+    inset 0 0 20px color-mix(in srgb, var(--weapon-color) 8%, transparent);
 }
 
 .weapon-symbol {
   display: block;
   font-family: var(--display);
-  font-size: 38px;
+  font-size: 35px;
   line-height: 1;
   margin-bottom: 24px;
   color: var(--weapon-color);
-  text-shadow: 0 0 16px color-mix(in srgb, var(--weapon-color) 60%, transparent);
+  text-shadow: 0 0 15px var(--weapon-color);
 }
 
 .weapon-number {
@@ -282,12 +282,12 @@ header, footer {
 .weapon-name {
   display: block;
   font-family: var(--display);
-  font-size: clamp(21px, 3.5vw, 37px);
+  font-size: clamp(25px, 4vw, 43px);
   line-height: 1;
   font-weight: 900;
   letter-spacing: -1px;
   color: var(--weapon-color);
-  text-shadow: 0 0 18px color-mix(in srgb, var(--weapon-color) 35%, transparent);
+  text-shadow: 0 0 16px color-mix(in srgb, var(--weapon-color) 40%, transparent);
 }
 
 .weapon-tag {
@@ -295,7 +295,16 @@ header, footer {
   font-size: 9px;
   letter-spacing: 2px;
   margin-top: 12px;
-  opacity: .65;
+  opacity: .75;
+}
+
+.weapon-rarity {
+  display: inline-block;
+  margin-top: 13px;
+  font-size: 8px;
+  letter-spacing: 2px;
+  color: var(--weapon-color);
+  opacity: .8;
 }
 
 .weapon-check {
@@ -303,8 +312,8 @@ header, footer {
   top: 20px;
   right: 20px;
   font-size: 17px;
-  color: var(--weapon-color);
   opacity: 0;
+  color: var(--weapon-color);
 }
 
 .weapon[aria-pressed="true"] .weapon-check { opacity: 1; }
@@ -378,6 +387,11 @@ header, footer {
   cursor: not-allowed;
 }
 
+.send-button:disabled.sending {
+  opacity: .65;
+  cursor: wait;
+}
+
 .email-note {
   margin-top: 18px;
   color: #666;
@@ -395,11 +409,19 @@ header, footer {
   color: white;
   font-size: 10px;
   line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.confirmation.success {
+  display: block;
+  border-color: #8DFFB0;
+  color: #8DFFB0;
 }
 
 .confirmation.error {
-  border-color: #aaa;
-  color: #ccc;
+  display: block;
+  border-color: #FF6565;
+  color: #FF8585;
 }
 
 footer {
@@ -420,10 +442,13 @@ footer strong { color: white; }
   }
   .weapon { padding: 19px; min-height: 160px; }
   .weapon-symbol { font-size: 29px; }
-  .weapon-name { font-size: 25px; }
+  .weapon-name { font-size: 27px; }
   footer { padding: 20px; }
 }
 </style>
+
+<!-- EMAILJS BROWSER SDK -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 </head>
 
 <body>
@@ -484,7 +509,7 @@ footer strong { color: white; }
   </h2>
 
   <div class="vote-note">
-    Four objects. Four possible power-ups. Choose the one that
+    Four objects. Four possible directions. Choose the one that
     deserves to exist. Your selection will be sent directly to the
     laboratory.
   </div>
@@ -495,36 +520,40 @@ footer strong { color: white; }
       aria-pressed="false">
       <span class="weapon-check">✳</span>
       <span class="weapon-symbol">✕</span>
-      <span class="weapon-number">01 / RARE DROP</span>
+      <span class="weapon-number">01 / EDGE</span>
       <span class="weapon-name">SUGAR RUSH</span>
       <span class="weapon-tag">DAGGER / BETRAYAL</span>
+      <span class="weapon-rarity">RARE DROP</span>
     </button>
 
     <button class="weapon" type="button" data-choice="AXE"
       aria-pressed="false">
       <span class="weapon-check">✳</span>
       <span class="weapon-symbol">✹</span>
-      <span class="weapon-number">02 / EPIC DROP</span>
+      <span class="weapon-number">02 / IMPACT</span>
       <span class="weapon-name">CANDY CRUSHER</span>
       <span class="weapon-tag">AXE / DESTRUCTION</span>
+      <span class="weapon-rarity">EPIC DROP</span>
     </button>
 
     <button class="weapon" type="button" data-choice="BLOWTORCH"
       aria-pressed="false">
       <span class="weapon-check">✳</span>
       <span class="weapon-symbol">♨</span>
-      <span class="weapon-number">03 / LEGENDARY DROP</span>
+      <span class="weapon-number">03 / HEAT</span>
       <span class="weapon-name">GUMMY MELTDOWN</span>
       <span class="weapon-tag">BLOWTORCH / IGNITION</span>
+      <span class="weapon-rarity">LEGENDARY DROP</span>
     </button>
 
     <button class="weapon" type="button" data-choice="SWORD"
       aria-pressed="false">
       <span class="weapon-check">✳</span>
       <span class="weapon-symbol">♛</span>
-      <span class="weapon-number">04 / ULTRA RARE</span>
+      <span class="weapon-number">04 / POWER</span>
       <span class="weapon-name">PIXEL POISON</span>
       <span class="weapon-tag">SWORD / DOMINION</span>
+      <span class="weapon-rarity">ULTRA RARE</span>
     </button>
 
   </div>
@@ -541,7 +570,7 @@ footer strong { color: white; }
   <p class="send-description">
     Submit your selection to NECROVOLTIS.
     The winning object becomes the next build.
-    One selection per submission.
+    One choice per email submission.
   </p>
 
   <button class="send-button" id="sendButton" type="button" disabled>
@@ -563,21 +592,27 @@ footer strong { color: white; }
 
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-
 <script>
+/* =========================================
+   EMAILJS CONFIGURATION
+========================================= */
+
 const EMAILJS_PUBLIC_KEY = "dT7h7z3IfX17VkQsK";
 const EMAILJS_SERVICE_ID = "xoxo.lavendercuul";
 const EMAILJS_TEMPLATE_ID = "template_1z3fv7g";
 
-emailjs.init({
-  publicKey: EMAILJS_PUBLIC_KEY
-});
+const INSTALLATION_NAME = "NECROVOLTIS LAB DAY 04";
 
-const choices = document.querySelectorAll(".weapon");
-const selectedChoice = document.getElementById("selectedChoice");
-const sendButton = document.getElementById("sendButton");
-const confirmation = document.getElementById("confirmation");
+/* =========================================
+   VOTE DATA
+========================================= */
+
+const weaponNames = {
+  DAGGER: "SUGAR RUSH",
+  AXE: "CANDY CRUSHER",
+  BLOWTORCH: "GUMMY MELTDOWN",
+  SWORD: "PIXEL POISON"
+};
 
 const symbolism = {
   DAGGER: "BETRAYAL",
@@ -586,19 +621,45 @@ const symbolism = {
   SWORD: "DOMINION"
 };
 
-const displayNames = {
-  DAGGER: "SUGAR RUSH",
-  AXE: "CANDY CRUSHER",
-  BLOWTORCH: "GUMMY MELTDOWN",
-  SWORD: "PIXEL POISON"
-};
+/* =========================================
+   PAGE ELEMENTS
+========================================= */
+
+const choices = document.querySelectorAll(".weapon");
+const selectedChoice = document.getElementById("selectedChoice");
+const sendButton = document.getElementById("sendButton");
+const confirmation = document.getElementById("confirmation");
 
 let selected = "";
-let isSending = false;
+let sending = false;
+
+/* =========================================
+   INITIALIZE EMAILJS
+========================================= */
+
+let emailJsReady = false;
+
+try {
+  if (!window.emailjs) {
+    throw new Error("EmailJS library did not load. Check the browser connection or script blocker.");
+  }
+
+  emailjs.init({
+    publicKey: EMAILJS_PUBLIC_KEY
+  });
+
+  emailJsReady = true;
+} catch (error) {
+  console.error("EmailJS initialization error:", error);
+}
+
+/* =========================================
+   SELECT A WEAPON
+========================================= */
 
 choices.forEach(button => {
   button.addEventListener("click", () => {
-    if (isSending) return;
+    if (sending) return;
 
     selected = button.dataset.choice;
 
@@ -609,61 +670,97 @@ choices.forEach(button => {
       );
     });
 
-    selectedChoice.textContent = displayNames[selected];
+    selectedChoice.textContent = weaponNames[selected];
+
     sendButton.disabled = false;
+    sendButton.classList.remove("sending");
+    sendButton.textContent = "SEND MY VOTE ✳";
 
     confirmation.style.display = "none";
-    confirmation.classList.remove("error");
+    confirmation.className = "confirmation";
     confirmation.textContent = "";
   });
 });
 
-sendButton.addEventListener("click", async () => {
-  if (!selected || isSending) return;
+/* =========================================
+   SUBMIT VOTE THROUGH EMAILJS
+========================================= */
 
-  isSending = true;
-  sendButton.disabled = true;
-  sendButton.textContent = "TRANSMITTING...";
+sendButton.addEventListener("click", async () => {
+  if (!selected || sending) return;
 
   confirmation.style.display = "none";
-  confirmation.classList.remove("error");
+  confirmation.className = "confirmation";
+  confirmation.textContent = "";
 
-  const templateParams = {
-    installation: "NECROVOLTIS LAB DAY 04",
-    weapon: selected + " — " + displayNames[selected],
+  if (!emailJsReady || !window.emailjs) {
+    showError(
+      "EMAILJS DID NOT LOAD. REFRESH THE PAGE AND TRY AGAIN. CHECK THE BROWSER CONSOLE IF THE PROBLEM CONTINUES."
+    );
+    return;
+  }
+
+  sending = true;
+  sendButton.disabled = true;
+  sendButton.classList.add("sending");
+  sendButton.textContent = "TRANSMITTING...";
+
+  const voteData = {
+    installation: INSTALLATION_NAME,
+    weapon: selected + " — " + weaponNames[selected],
     symbolism: symbolism[selected],
     timestamp: new Date().toLocaleString()
   };
 
   try {
-    await emailjs.send(
+    const response = await emailjs.send(
       EMAILJS_SERVICE_ID,
       EMAILJS_TEMPLATE_ID,
-      templateParams
+      voteData
     );
 
-    confirmation.textContent =
-      "VOTE TRANSMITTED. YOUR SELECTION HAS BEEN SENT TO THE LABORATORY. THANK YOU FOR THE CHAOS.";
+    console.log("EmailJS response:", response);
 
+    confirmation.textContent =
+      "VOTE TRANSMITTED. " +
+      weaponNames[selected] +
+      " HAS BEEN SENT TO THE LABORATORY. THANK YOU FOR THE CHAOS.";
+
+    confirmation.className = "confirmation success";
     confirmation.style.display = "block";
-    sendButton.textContent = "VOTE TRANSMITTED ✓";
+
+    sendButton.textContent = "VOTE TRANSMITTED ✳";
 
   } catch (error) {
     console.error("EmailJS submission error:", error);
 
-    confirmation.textContent =
-      "TRANSMISSION FAILED. YOUR VOTE WAS NOT CONFIRMED. PLEASE TRY AGAIN.";
+    const errorMessage =
+      error?.text ||
+      error?.message ||
+      String(error);
 
-    confirmation.style.display = "block";
-    confirmation.classList.add("error");
-
-    sendButton.disabled = false;
-    sendButton.textContent = "RETRY MY VOTE ✳";
+    showError("TRANSMISSION FAILED: " + errorMessage);
 
   } finally {
-    isSending = false;
+    sending = false;
+    sendButton.disabled = false;
+    sendButton.classList.remove("sending");
+
+    if (confirmation.classList.contains("error")) {
+      sendButton.textContent = "RETRY MY VOTE ✳";
+    }
   }
 });
+
+/* =========================================
+   DISPLAY ACTUAL ERROR
+========================================= */
+
+function showError(message) {
+  confirmation.textContent = message;
+  confirmation.className = "confirmation error";
+  confirmation.style.display = "block";
+}
 </script>
 
 </body>
