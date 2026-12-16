@@ -3,957 +3,667 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#10150c">
-<title>EMOTIONAL MYCOLOGY :: NECROVOLTIS LAB DAY III</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>NECROVOLTIS // LAB DAY 04</title>
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@700;800;900&display=swap');
+
 :root {
-  --black: #0b0e09;
-  --panel: #11170e;
-  --panel2: #151d11;
-  --lime: #b7ff36;
-  --green: #668b35;
-  --moss: #344a22;
-  --pale: #e0e8d4;
-  --muted: #89947b;
-  --border: #29391d;
-  --red: #ff5360;
+  --black: #000;
+  --white: #fff;
+  --grey: #888;
+  --line: #333;
+  --mono: 'Space Mono', monospace;
+  --display: 'Syne', sans-serif;
 }
 
-* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
-  background:
-    radial-gradient(ellipse at 50% 0%, #1c2912 0%, transparent 48%),
-    var(--black);
-  color: var(--pale);
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 13px;
-  line-height: 1.7;
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--mono);
+  overflow-x: hidden;
 }
 
-body::before {
+button { font: inherit; cursor: pointer; }
+::selection { background: white; color: black; }
+
+.page {
+  width: min(1050px, 100%);
+  min-height: 100vh;
+  margin: auto;
+  overflow: hidden;
+  position: relative;
+}
+
+.page::after {
   content: "";
+  pointer-events: none;
   position: fixed;
   inset: 0;
-  pointer-events: none;
-  z-index: 10;
-  opacity: .11;
+  opacity: .09;
+  z-index: 20;
   background: repeating-linear-gradient(
-    to bottom,
+    0deg,
     transparent 0px,
     transparent 3px,
-    #aaff44 4px
+    rgba(255,255,255,.1) 4px
   );
 }
 
-a {
-  color: var(--lime);
-}
-
-button {
-  font-family: inherit;
-}
-
-.wrapper {
-  width: min(900px, calc(100% - 32px));
-  margin: auto;
-  padding: 35px 0 70px;
-}
-
-.topline {
+header, footer {
+  padding: 20px 30px;
   display: flex;
   justify-content: space-between;
-  gap: 12px;
+  align-items: center;
+  gap: 15px;
   flex-wrap: wrap;
-  color: var(--green);
+  border-bottom: 1px solid var(--line);
   font-size: 10px;
-  letter-spacing: 1px;
-  border-bottom: 1px solid var(--border);
-  padding-bottom: 13px;
+  letter-spacing: 3px;
 }
+
+.brand { font-weight: bold; }
+.header-right, footer { color: #888; }
 
 .hero {
-  padding: 65px 0 38px;
-  text-align: center;
+  padding: 65px 30px 55px;
+  border-bottom: 1px solid var(--line);
+  position: relative;
 }
 
-.lab-label {
-  color: var(--lime);
-  font-family: Silkscreen, monospace;
-  font-size: 11px;
-  letter-spacing: 2px;
+.stamp {
+  display: inline-block;
+  border: 1px solid white;
+  padding: 7px 12px;
+  font-size: 9px;
+  letter-spacing: 3px;
+  transform: rotate(-2deg);
+  margin-bottom: 28px;
 }
 
-h1 {
-  font-family: Silkscreen, monospace;
-  font-size: clamp(25px, 6vw, 49px);
-  line-height: 1.4;
-  letter-spacing: -2px;
-  color: var(--lime);
-  text-shadow: 4px 4px 0 #334d1c;
-  margin: 23px 0 12px;
+.hero h1 {
+  font-family: var(--display);
+  font-size: clamp(65px, 13vw, 145px);
+  line-height: .77;
+  letter-spacing: -9px;
+  margin: 0;
+  font-weight: 900;
+  text-transform: uppercase;
 }
 
-.subtitle {
-  color: var(--muted);
-  max-width: 560px;
-  margin: 0 auto;
-  font-size: 12px;
+.hero h1 span { display: block; }
+
+.hero h1 span:last-child {
+  -webkit-text-stroke: 1px white;
+  color: transparent;
+  text-align: right;
 }
 
-.specimen-art {
-  width: min(100%, 430px);
-  margin: 34px auto 0;
-  display: block;
-  opacity: .85;
+.hero-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 42px;
 }
 
-.panel {
-  border: 1px solid var(--border);
-  background: rgba(17, 23, 14, .94);
-  padding: 23px;
-  margin: 20px 0;
-  box-shadow: 5px 5px 0 #080b07;
-}
-
-.section-label {
-  color: var(--lime);
-  font-family: Silkscreen, monospace;
+.hero-bottom p {
+  color: #999;
   font-size: 10px;
-  letter-spacing: 1px;
-  margin-bottom: 13px;
+  line-height: 1.9;
+  letter-spacing: 2px;
+  max-width: 390px;
+  text-transform: uppercase;
+}
+
+.edition {
+  font-family: var(--display);
+  font-size: 42px;
+  font-weight: 900;
+}
+
+.spark {
+  position: absolute;
+  font-family: var(--display);
+  font-weight: 900;
+  animation: float 4s ease-in-out infinite;
+}
+
+.spark.one { top: 75px; right: 80px; font-size: 38px; }
+.spark.two { bottom: 85px; left: 42%; font-size: 24px; animation-delay: 1s; }
+.spark.three { top: 48%; right: 30px; font-size: 30px; animation-delay: 2s; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-12px) rotate(15deg); }
 }
 
 .intro {
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.countdown-panel {
-  text-align: center;
-  border-color: var(--green);
-  background: #131d0d;
-  padding: 27px 15px;
-}
-
-.phase {
-  color: var(--lime);
-  font-family: Silkscreen, monospace;
-  font-size: 11px;
-  margin-bottom: 12px;
-}
-
-.countdown {
-  display: flex;
-  justify-content: center;
-  gap: clamp(8px, 3vw, 25px);
-  margin: 15px 0;
-}
-
-.time-unit {
-  min-width: 58px;
-}
-
-.time-number {
-  font-size: clamp(25px, 6vw, 42px);
-  font-weight: 700;
-  color: var(--lime);
-  line-height: 1.2;
-  font-variant-numeric: tabular-nums;
-}
-
-.time-label {
-  color: var(--muted);
-  font-size: 9px;
-  letter-spacing: 1px;
-}
-
-.deadline {
-  font-size: 10px;
-  color: var(--muted);
-}
-
-.question {
-  border: 1px solid var(--border);
-  background: var(--panel);
-  padding: 23px;
-  margin: 20px 0;
-}
-
-.question-number {
-  color: var(--lime);
-  font-family: Silkscreen, monospace;
-  font-size: 10px;
-  margin-bottom: 13px;
-}
-
-.question h3 {
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 1.5;
-  margin: 0 0 7px;
-  color: var(--pale);
-}
-
-.question p {
-  color: var(--muted);
-  font-size: 11px;
-  margin: 0 0 17px;
-}
-
-.options {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-}
-
-.option {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  min-height: 48px;
-  border: 1px solid #344324;
-  background: #11170d;
-  padding: 12px;
-  color: var(--pale);
-  font-size: 11px;
-  cursor: pointer;
-  transition: .15s;
-}
-
-.option:hover,
-.option:has(input:checked) {
-  border-color: var(--lime);
-  background: #1c2911;
-  color: var(--lime);
-}
-
-.option input {
-  appearance: none;
-  width: 15px;
-  height: 15px;
-  flex: 0 0 15px;
-  border: 1px solid var(--green);
-  background: transparent;
-  margin: 0;
-  cursor: pointer;
-}
-
-.option input:checked {
-  background: var(--lime);
-  box-shadow: inset 0 0 0 3px #11170d;
-}
-
-.option input:focus-visible {
-  outline: 2px solid var(--lime);
-  outline-offset: 3px;
-}
-
-.selection-count {
-  color: var(--muted);
-  font-size: 10px;
-  margin-top: 12px;
-}
-
-.submit-panel {
-  text-align: center;
-}
-
-.submit-button {
-  display: inline-block;
-  border: 1px solid var(--lime);
-  background: var(--lime);
-  color: #10150c;
-  font-family: Silkscreen, monospace;
-  font-size: 11px;
-  padding: 16px 23px;
-  cursor: pointer;
-  text-decoration: none;
-  transition: .15s;
-}
-
-.submit-button:hover {
-  background: transparent;
-  color: var(--lime);
-}
-
-.submit-button:disabled {
-  opacity: .4;
-  cursor: not-allowed;
-}
-
-.notice {
-  color: var(--muted);
-  font-size: 10px;
-  max-width: 570px;
-  margin: 15px auto 0;
-}
-
-.error {
-  color: var(--red);
-  font-size: 11px;
-  margin-top: 12px;
-}
-
-.results-panel {
-  display: none;
-}
-
-.results-panel.visible {
-  display: block;
-}
-
-.result-row {
-  margin: 18px 0;
-}
-
-.result-heading {
+  padding: 30px;
+  border-bottom: 1px solid var(--line);
   display: flex;
   justify-content: space-between;
-  gap: 12px;
-  font-size: 11px;
-  margin-bottom: 7px;
+  gap: 35px;
+  flex-wrap: wrap;
+  align-items: center;
 }
 
-.result-track {
-  height: 10px;
-  background: #26331c;
+.intro-label, .section-label {
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: #777;
+  line-height: 2;
+}
+
+.intro-copy {
+  max-width: 570px;
+  font-size: 11px;
+  color: #aaa;
+  line-height: 2;
+}
+
+.vote-section { padding: 65px 30px 75px; }
+
+.vote-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
+
+.vote-top span {
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: #888;
+}
+
+.vote-heading {
+  font-family: var(--display);
+  font-size: clamp(42px, 8vw, 82px);
+  line-height: .92;
+  letter-spacing: -4px;
+  font-weight: 900;
+  text-transform: uppercase;
+  margin: 0 0 18px;
+}
+
+.vote-heading span {
+  color: transparent;
+  -webkit-text-stroke: 1px white;
+}
+
+.vote-note {
+  max-width: 580px;
+  color: #999;
+  font-size: 11px;
+  line-height: 2;
+  margin-bottom: 40px;
+}
+
+.weapon-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.weapon {
+  --weapon-color: white;
+  appearance: none;
+  background: #050505;
+  border: 1px solid #444;
+  color: white;
+  text-align: left;
+  padding: 25px;
+  min-height: 185px;
+  position: relative;
+  transition: .18s ease;
   overflow: hidden;
 }
 
-.result-fill {
-  height: 100%;
-  width: 0;
-  background: var(--lime);
-  transition: width .4s ease;
+.weapon:nth-child(1) { --weapon-color: #FF65B7; }
+.weapon:nth-child(2) { --weapon-color: #B58AFF; }
+.weapon:nth-child(3) { --weapon-color: #FF754B; }
+.weapon:nth-child(4) { --weapon-color: #6CEBFF; }
+
+.weapon::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: var(--weapon-color);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .2s ease;
 }
 
-.result-empty {
-  color: var(--muted);
-  font-size: 11px;
+.weapon:hover {
+  border-color: var(--weapon-color);
+  background: #101010;
+  transform: translateY(-3px);
 }
 
-.footer {
-  margin-top: 55px;
-  border-top: 1px solid var(--border);
-  padding-top: 17px;
+.weapon:hover::before,
+.weapon[aria-pressed="true"]::before {
+  transform: scaleX(1);
+}
+
+.weapon[aria-pressed="true"] {
+  border-color: var(--weapon-color);
+  background: #111;
+  box-shadow: inset 0 0 35px color-mix(in srgb, var(--weapon-color) 12%, transparent);
+}
+
+.weapon-symbol {
+  display: block;
+  font-family: var(--display);
+  font-size: 38px;
+  line-height: 1;
+  margin-bottom: 24px;
+  color: var(--weapon-color);
+  text-shadow: 0 0 16px color-mix(in srgb, var(--weapon-color) 60%, transparent);
+}
+
+.weapon-number {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 3px;
+  opacity: .6;
+  margin-bottom: 8px;
+}
+
+.weapon-name {
+  display: block;
+  font-family: var(--display);
+  font-size: clamp(21px, 3.5vw, 37px);
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: -1px;
+  color: var(--weapon-color);
+  text-shadow: 0 0 18px color-mix(in srgb, var(--weapon-color) 35%, transparent);
+}
+
+.weapon-tag {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin-top: 12px;
+  opacity: .65;
+}
+
+.weapon-check {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-size: 17px;
+  color: var(--weapon-color);
+  opacity: 0;
+}
+
+.weapon[aria-pressed="true"] .weapon-check { opacity: 1; }
+
+.selection-status {
+  margin-top: 25px;
+  padding: 18px;
+  border: 1px solid #333;
   display: flex;
   justify-content: space-between;
   gap: 15px;
   flex-wrap: wrap;
-  color: var(--muted);
+  align-items: center;
   font-size: 10px;
+  letter-spacing: 2px;
+  color: #999;
 }
 
-.footer strong {
-  color: var(--lime);
-  font-weight: 500;
+.selection-status strong {
+  color: white;
+  font-family: var(--display);
+  font-size: 17px;
 }
 
-@media (max-width: 600px) {
-  .wrapper {
-    width: min(100% - 22px, 900px);
-    padding-top: 20px;
-  }
+.send-section {
+  padding: 40px 30px 60px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+}
 
-  .hero {
-    padding-top: 45px;
-  }
+.send-title {
+  font-family: var(--display);
+  font-size: clamp(28px, 5vw, 48px);
+  font-weight: 900;
+  line-height: 1;
+  margin: 0 0 15px;
+  text-transform: uppercase;
+}
 
-  .panel,
-  .question {
-    padding: 17px;
-  }
+.send-description {
+  max-width: 510px;
+  margin: 0 auto 25px;
+  color: #888;
+  font-size: 10px;
+  line-height: 2;
+}
 
-  .options {
-    grid-template-columns: 1fr;
-  }
+.send-button {
+  display: inline-block;
+  width: 100%;
+  max-width: 440px;
+  padding: 20px;
+  border: 1px solid white;
+  background: white;
+  color: black;
+  font-family: var(--display);
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  transition: .2s;
+}
 
-  .countdown {
-    gap: 12px;
-  }
+.send-button:hover:not(:disabled) {
+  background: black;
+  color: white;
+}
 
-  .time-unit {
-    min-width: 48px;
+.send-button:disabled {
+  opacity: .3;
+  cursor: not-allowed;
+}
+
+.email-note {
+  margin-top: 18px;
+  color: #666;
+  font-size: 9px;
+  letter-spacing: 1px;
+  line-height: 1.8;
+}
+
+.confirmation {
+  display: none;
+  margin: 20px auto 0;
+  max-width: 440px;
+  border: 1px solid #555;
+  padding: 15px;
+  color: white;
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+.confirmation.error {
+  border-color: #aaa;
+  color: #ccc;
+}
+
+footer {
+  border-top: 0;
+  border-bottom: 0;
+  padding: 22px 30px;
+}
+
+footer strong { color: white; }
+
+@media(max-width: 600px) {
+  header { padding: 18px; }
+  .hero { padding: 55px 20px 40px; }
+  .hero h1 { letter-spacing: -5px; }
+  .intro, .vote-section, .send-section {
+    padding-left: 20px;
+    padding-right: 20px;
   }
+  .weapon { padding: 19px; min-height: 160px; }
+  .weapon-symbol { font-size: 29px; }
+  .weapon-name { font-size: 25px; }
+  footer { padding: 20px; }
 }
 </style>
 </head>
 
 <body>
-<main class="wrapper">
+<div class="page">
 
-  <div class="topline">
-    <span>NECROVOLTIS // MATERIALS RESEARCH</span>
-    <span>LAB DAY III // 2026</span>
+<header>
+  <div class="brand">NECROVOLTIS®</div>
+  <div class="header-right">LABORATORY OF UNORTHODOX INVENTION</div>
+</header>
+
+<section class="hero">
+  <div class="spark one">✳</div>
+  <div class="spark two">✦</div>
+  <div class="spark three">✳</div>
+
+  <div class="stamp">OPEN EXPERIMENT / NO. 004</div>
+
+  <h1>
+    <span>LAB</span>
+    <span>DAY 04</span>
+  </h1>
+
+  <div class="hero-bottom">
+    <p>
+      Four weapons enter.
+      One gets chosen.
+      The audience has spoken.
+      Let the trouble begin.
+    </p>
+    <div class="edition">04 / ∞</div>
+  </div>
+</section>
+
+<section class="intro">
+  <div class="intro-label">
+    NECROVOLTIS LAB NOTES<br>
+    EXPERIMENT 004<br>
+    AUDIENCE DIRECTIVE
   </div>
 
-  <header class="hero">
-    <div class="lab-label">NECROVOLTIS LAB DAY III</div>
-    <h1>EMOTIONAL<br>MYCOLOGY</h1>
-    <p class="subtitle">
-      A collective research sheet exploring emotional experiences
-      through the structures and behaviors of fungal systems.
-    </p>
+  <div class="intro-copy">
+    This build is in your hands. Choose the object you want to see
+    brought to life. The most popular choice becomes the next
+    construction brief. No accounts. No registration. Just a vote
+    and a little bad attitude.
+  </div>
+</section>
 
-    <svg class="specimen-art" viewBox="0 0 440 180" role="img" aria-label="Pixel-inspired branching mycelium network">
-      <g fill="none" stroke="#9bdc39" stroke-width="2">
-        <path d="M220 170 V125 L190 100 L190 65 L160 40"/>
-        <path d="M220 125 L250 100 L250 65 L285 35"/>
-        <path d="M190 100 L145 100 L115 75 L75 75"/>
-        <path d="M250 100 L300 100 L330 75 L370 75"/>
-        <path d="M220 145 L185 145 L160 125 L130 125"/>
-        <path d="M220 145 L255 145 L280 125 L310 125"/>
-        <path d="M160 40 L160 20"/>
-        <path d="M285 35 L285 15"/>
-        <path d="M75 75 L55 55"/>
-        <path d="M370 75 L390 55"/>
-        <path d="M115 75 L115 45"/>
-        <path d="M330 75 L330 45"/>
-      </g>
-      <g fill="#b7ff36">
-        <rect x="215" y="165" width="10" height="10"/>
-        <rect x="185" y="60" width="10" height="10"/>
-        <rect x="155" y="35" width="10" height="10"/>
-        <rect x="245" y="60" width="10" height="10"/>
-        <rect x="280" y="30" width="10" height="10"/>
-        <rect x="70" y="70" width="10" height="10"/>
-        <rect x="365" y="70" width="10" height="10"/>
-        <rect x="125" y="120" width="10" height="10"/>
-        <rect x="305" y="120" width="10" height="10"/>
-        <rect x="110" y="40" width="10" height="10"/>
-        <rect x="325" y="40" width="10" height="10"/>
-        <rect x="155" y="15" width="10" height="10"/>
-        <rect x="280" y="10" width="10" height="10"/>
-      </g>
-      <g fill="#668b35">
-        <rect x="205" y="110" width="7" height="7"/>
-        <rect x="235" y="85" width="7" height="7"/>
-        <rect x="140" y="90" width="7" height="7"/>
-        <rect x="295" y="90" width="7" height="7"/>
-        <rect x="175" y="135" width="7" height="7"/>
-        <rect x="265" y="135" width="7" height="7"/>
-      </g>
-    </svg>
-  </header>
+<section class="vote-section">
+  <div class="vote-top">
+    <span>04.01 / THE BUILD VOTE</span>
+    <span>SELECT ONE OBJECT</span>
+  </div>
 
-  <section class="panel">
-    <div class="section-label">RESEARCH PROTOCOL / 001</div>
-    <p class="intro">
-      This is a shared, anonymous-in-intent but publicly submitted
-      questionnaire about how emotional experiences develop, connect,
-      and transform. Fungal growth provides the research analogy:
-      colonization, mycelial networks, and decomposition.
-    </p>
-    <p class="intro">
-      Select every response that applies to your experience.
-      There are no correct answers. The collective dataset will be
-      revealed after the 24-hour collection period ends.
-    </p>
-  </section>
+  <h2 class="vote-heading">
+    PICK YOUR<br>
+    <span>WEAPON.</span>
+  </h2>
 
-  <section class="panel countdown-panel">
-    <div class="phase" id="phase">COLLECTION SCHEDULED</div>
-    <div class="countdown" aria-live="polite">
-      <div class="time-unit">
-        <div class="time-number" id="days">00</div>
-        <div class="time-label">DAYS</div>
-      </div>
-      <div class="time-unit">
-        <div class="time-number" id="hours">00</div>
-        <div class="time-label">HOURS</div>
-      </div>
-      <div class="time-unit">
-        <div class="time-number" id="minutes">00</div>
-        <div class="time-label">MINUTES</div>
-      </div>
-      <div class="time-unit">
-        <div class="time-number" id="seconds">00</div>
-        <div class="time-label">SECONDS</div>
-      </div>
-    </div>
-    <div class="deadline" id="deadline"></div>
-  </section>
+  <div class="vote-note">
+    Four objects. Four possible power-ups. Choose the one that
+    deserves to exist. Your selection will be sent directly to the
+    laboratory.
+  </div>
 
-  <div id="pollContent">
+  <div class="weapon-grid" id="weaponGrid">
 
-    <section class="question">
-      <div class="question-number">SPECIMEN 001 / COLONIZATION</div>
-      <h3>How does an emotion take root in your environment?</h3>
-      <p>Select every pattern that applies to your experience.</p>
+    <button class="weapon" type="button" data-choice="DAGGER"
+      aria-pressed="false">
+      <span class="weapon-check">✳</span>
+      <span class="weapon-symbol">✕</span>
+      <span class="weapon-number">01 / RARE DROP</span>
+      <span class="weapon-name">SUGAR RUSH</span>
+      <span class="weapon-tag">DAGGER / BETRAYAL</span>
+    </button>
 
-      <div class="options" id="q1">
-        <label class="option"><input type="checkbox" value="Gradually, through repeated exposure"> Gradually, through repeated exposure</label>
-        <label class="option"><input type="checkbox" value="Suddenly, after a significant event"> Suddenly, after a significant event</label>
-        <label class="option"><input type="checkbox" value="Through contact with another person"> Through contact with another person</label>
-        <label class="option"><input type="checkbox" value="By attaching itself to an existing memory"> By attaching itself to an existing memory</label>
-        <label class="option"><input type="checkbox" value="Quietly, without being noticed"> Quietly, without being noticed</label>
-        <label class="option"><input type="checkbox" value="It remains dormant until something activates it"> It remains dormant until something activates it</label>
-      </div>
-      <div class="selection-count" id="count1">0 SELECTED</div>
-    </section>
+    <button class="weapon" type="button" data-choice="AXE"
+      aria-pressed="false">
+      <span class="weapon-check">✳</span>
+      <span class="weapon-symbol">✹</span>
+      <span class="weapon-number">02 / EPIC DROP</span>
+      <span class="weapon-name">CANDY CRUSHER</span>
+      <span class="weapon-tag">AXE / DESTRUCTION</span>
+    </button>
 
-    <section class="question">
-      <div class="question-number">SPECIMEN 002 / MYCELIAL NETWORK</div>
-      <h3>How do your emotional experiences connect and spread?</h3>
-      <p>Select every pattern that applies to your experience.</p>
+    <button class="weapon" type="button" data-choice="BLOWTORCH"
+      aria-pressed="false">
+      <span class="weapon-check">✳</span>
+      <span class="weapon-symbol">♨</span>
+      <span class="weapon-number">03 / LEGENDARY DROP</span>
+      <span class="weapon-name">GUMMY MELTDOWN</span>
+      <span class="weapon-tag">BLOWTORCH / IGNITION</span>
+    </button>
 
-      <div class="options" id="q2">
-        <label class="option"><input type="checkbox" value="One feeling branches into several others"> One feeling branches into several others</label>
-        <label class="option"><input type="checkbox" value="Different memories become interconnected"> Different memories become interconnected</label>
-        <label class="option"><input type="checkbox" value="Other people's emotions influence my own"> Other people's emotions influence my own</label>
-        <label class="option"><input type="checkbox" value="Some feelings compete for space"> Some feelings compete for space</label>
-        <label class="option"><input type="checkbox" value="Certain experiences remain isolated"> Certain experiences remain isolated</label>
-        <label class="option"><input type="checkbox" value="Connections form and disappear over time"> Connections form and disappear over time</label>
-      </div>
-      <div class="selection-count" id="count2">0 SELECTED</div>
-    </section>
-
-    <section class="question">
-      <div class="question-number">SPECIMEN 003 / DECOMPOSITION</div>
-      <h3>What happens when an emotional experience begins to decay?</h3>
-      <p>Select every pattern that applies to your experience.</p>
-
-      <div class="options" id="q3">
-        <label class="option"><input type="checkbox" value="It becomes a distant memory"> It becomes a distant memory</label>
-        <label class="option"><input type="checkbox" value="It transforms into another feeling"> It transforms into another feeling</label>
-        <label class="option"><input type="checkbox" value="It leaves traces in future experiences"> It leaves traces in future experiences</label>
-        <label class="option"><input type="checkbox" value="It returns under familiar conditions"> It returns under familiar conditions</label>
-        <label class="option"><input type="checkbox" value="It gradually loses its influence"> It gradually loses its influence</label>
-        <label class="option"><input type="checkbox" value="It creates space for something new"> It creates space for something new</label>
-      </div>
-      <div class="selection-count" id="count3">0 SELECTED</div>
-    </section>
-
-    <section class="panel submit-panel">
-      <div class="section-label">SUBMISSION TERMINAL</div>
-      <p class="intro">
-        Your selections are currently held in this browser page.
-        Continue to the GitHub submission form to record your response.
-      </p>
-      <button class="submit-button" id="submitButton" type="button">
-        CONTINUE TO SUBMISSION
-      </button>
-      <div class="error" id="errorMessage" role="alert"></div>
-      <p class="notice">
-        GitHub account required. GitHub Issue submissions are public.
-        This page does not transmit or save your selections automatically.
-      </p>
-    </section>
+    <button class="weapon" type="button" data-choice="SWORD"
+      aria-pressed="false">
+      <span class="weapon-check">✳</span>
+      <span class="weapon-symbol">♛</span>
+      <span class="weapon-number">04 / ULTRA RARE</span>
+      <span class="weapon-name">PIXEL POISON</span>
+      <span class="weapon-tag">SWORD / DOMINION</span>
+    </button>
 
   </div>
 
-  <section class="panel results-panel" id="resultsPanel">
-    <div class="section-label">COLLECTIVE SPECIMEN REPORT / RESULTS</div>
-    <p class="intro">
-      The collection period has ended. Aggregate responses are now
-      available for examination.
-    </p>
-    <div id="resultsContent">
-      <p class="result-empty">Results connection has not been configured.</p>
-    </div>
-    <p class="notice" id="refreshNotice">
-      Results are retrieved from the project's public GitHub submissions.
-    </p>
-  </section>
+  <div class="selection-status">
+    <span>YOUR CURRENT SELECTION</span>
+    <strong id="selectedChoice">NOTHING YET</strong>
+  </div>
+</section>
 
-  <footer class="footer">
-    <span><strong>NECROVOLTIS</strong> / MATERIALS RESEARCH</span>
-    <span>EMOTIONAL MYCOLOGY // LAB DAY III</span>
-  </footer>
+<section class="send-section">
+  <h2 class="send-title">MAKE YOUR<br>CHOICE COUNT.</h2>
 
-</main>
+  <p class="send-description">
+    Submit your selection to NECROVOLTIS.
+    The winning object becomes the next build.
+    One selection per submission.
+  </p>
+
+  <button class="send-button" id="sendButton" type="button" disabled>
+    SEND MY VOTE ✳
+  </button>
+
+  <div class="email-note">
+    DESTINATION: AXAYACATL.MOZ@PROTON.ME
+  </div>
+
+  <div class="confirmation" id="confirmation" role="status" aria-live="polite"></div>
+</section>
+
+<footer>
+  <div><strong>NECROVOLTIS</strong> // LAB DAY 04</div>
+  <div>FOUR OBJECTS. ONE WINNER.</div>
+  <div>STAY WEIRD. STAY LOUD.</div>
+</footer>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 
 <script>
-/*
-  GITHUB CONFIGURATION
+const EMAILJS_PUBLIC_KEY = "dT7h7z3IfX17VkQsK";
+const EMAILJS_SERVICE_ID = "xoxo.lavendercuul";
+const EMAILJS_TEMPLATE_ID = "template_1z3fv7g";
 
-  Replace these values with your GitHub username and repository name.
-  The repository must contain the matching Issue Form before submissions
-  can be recorded.
-*/
-const GITHUB_OWNER = "YOUR_GITHUB_USERNAME";
-const GITHUB_REPO = "YOUR_REPOSITORY_NAME";
-
-const ISSUE_TEMPLATE = "emotional-mycology.yml";
-const ISSUE_LABEL = "emotional-mycology-vote";
-
-/*
-  FIXED EVENT SCHEDULE
-
-  Starts November 19, 2026 at 10:00 PM New York time.
-  Ends exactly 24 hours later.
-*/
-const EVENT_START = "2026-11-19T22:00:00-05:00";
-const EVENT_DURATION = 24 * 60 * 60 * 1000;
-
-const START_TIME = new Date(EVENT_START).getTime();
-const END_TIME = START_TIME + EVENT_DURATION;
-
-const phaseElement = document.getElementById("phase");
-const pollContent = document.getElementById("pollContent");
-const resultsPanel = document.getElementById("resultsPanel");
-const submitButton = document.getElementById("submitButton");
-const errorMessage = document.getElementById("errorMessage");
-
-document.getElementById("deadline").textContent =
-  "COLLECTION CLOSES: " +
-  new Date(END_TIME).toLocaleString("en-US", {
-    dateStyle: "medium",
-    timeStyle: "short",
-    timeZone: "America/New_York"
-  }) +
-  " NEW YORK TIME";
-
-/* Update the selection counters. */
-function updateSelectionCounts() {
-  [1, 2, 3].forEach(number => {
-    const container = document.getElementById("q" + number);
-    const count = container.querySelectorAll(
-      'input[type="checkbox"]:checked'
-    ).length;
-
-    document.getElementById("count" + number).textContent =
-      count + " SELECTED";
-  });
-}
-
-document.querySelectorAll('.option input[type="checkbox"]').forEach(input => {
-  input.addEventListener("change", updateSelectionCounts);
+emailjs.init({
+  publicKey: EMAILJS_PUBLIC_KEY
 });
 
-/* Fixed countdown and event locking. */
-function updateCountdown() {
-  const now = Date.now();
+const choices = document.querySelectorAll(".weapon");
+const selectedChoice = document.getElementById("selectedChoice");
+const sendButton = document.getElementById("sendButton");
+const confirmation = document.getElementById("confirmation");
 
-  if (now < START_TIME) {
-    phaseElement.textContent = "COLLECTION SCHEDULED";
-    pollContent.style.display = "block";
-    submitButton.disabled = true;
+const symbolism = {
+  DAGGER: "BETRAYAL",
+  AXE: "DESTRUCTION",
+  BLOWTORCH: "IGNITION",
+  SWORD: "DOMINION"
+};
 
-    const remaining = START_TIME - now;
-    displayTime(remaining);
-    return;
-  }
+const displayNames = {
+  DAGGER: "SUGAR RUSH",
+  AXE: "CANDY CRUSHER",
+  BLOWTORCH: "GUMMY MELTDOWN",
+  SWORD: "PIXEL POISON"
+};
 
-  if (now < END_TIME) {
-    phaseElement.textContent = "COLLECTION OPEN";
-    pollContent.style.display = "block";
-    submitButton.disabled = false;
+let selected = "";
+let isSending = false;
 
-    const remaining = END_TIME - now;
-    displayTime(remaining);
-    return;
-  }
+choices.forEach(button => {
+  button.addEventListener("click", () => {
+    if (isSending) return;
 
-  phaseElement.textContent = "COLLECTION CLOSED // RESULTS UNLOCKED";
-  pollContent.style.display = "none";
-  submitButton.disabled = true;
+    selected = button.dataset.choice;
 
-  displayTime(0);
-  resultsPanel.classList.add("visible");
+    choices.forEach(option => {
+      option.setAttribute(
+        "aria-pressed",
+        String(option === button)
+      );
+    });
 
-  loadResults();
-}
+    selectedChoice.textContent = displayNames[selected];
+    sendButton.disabled = false;
 
-function displayTime(milliseconds) {
-  const totalSeconds = Math.max(0, Math.floor(milliseconds / 1000));
-
-  const days = Math.floor(totalSeconds / 86400);
-  const hours = Math.floor((totalSeconds % 86400) / 3600);
-  const minutes = Math.floor((totalSeconds % 3600) / 60);
-  const seconds = totalSeconds % 60;
-
-  document.getElementById("days").textContent =
-    String(days).padStart(2, "0");
-
-  document.getElementById("hours").textContent =
-    String(hours).padStart(2, "0");
-
-  document.getElementById("minutes").textContent =
-    String(minutes).padStart(2, "0");
-
-  document.getElementById("seconds").textContent =
-    String(seconds).padStart(2, "0");
-}
-
-/* Collect checked answers for the current browser session. */
-function getSelections() {
-  const result = {};
-
-  [1, 2, 3].forEach(number => {
-    const container = document.getElementById("q" + number);
-
-    result[number] = Array.from(
-      container.querySelectorAll('input[type="checkbox"]:checked')
-    ).map(input => input.value);
+    confirmation.style.display = "none";
+    confirmation.classList.remove("error");
+    confirmation.textContent = "";
   });
-
-  return result;
-}
-
-/*
-  Current submission behavior:
-  Opens the GitHub Issue Form.
-
-  GitHub Issue Forms do not automatically receive these browser checkbox
-  values through this implementation. Participants must select the same
-  answers again in the GitHub form.
-*/
-submitButton.addEventListener("click", () => {
-  errorMessage.textContent = "";
-
-  if (Date.now() < START_TIME || Date.now() >= END_TIME) {
-    errorMessage.textContent = "THE COLLECTION IS NOT CURRENTLY OPEN.";
-    updateCountdown();
-    return;
-  }
-
-  const selections = getSelections();
-
-  if (
-    selections[1].length === 0 ||
-    selections[2].length === 0 ||
-    selections[3].length === 0
-  ) {
-    errorMessage.textContent =
-      "SELECT AT LEAST ONE RESPONSE IN EACH SPECIMEN.";
-    return;
-  }
-
-  if (
-    GITHUB_OWNER === "YOUR_GITHUB_USERNAME" ||
-    GITHUB_REPO === "YOUR_REPOSITORY_NAME"
-  ) {
-    errorMessage.textContent =
-      "CONFIGURE YOUR GITHUB OWNER AND REPOSITORY IN THE SCRIPT FIRST.";
-    return;
-  }
-
-  const url =
-    "https://github.com/" +
-    encodeURIComponent(GITHUB_OWNER) +
-    "/" +
-    encodeURIComponent(GITHUB_REPO) +
-    "/issues/new?template=" +
-    encodeURIComponent(ISSUE_TEMPLATE);
-
-  window.open(url, "_blank", "noopener,noreferrer");
 });
 
-/* Results parser for GitHub Issue Form submissions. */
-const QUESTIONS = [
-  {
-    heading: "COLONIZATION",
-    answers: [
-      "Gradually, through repeated exposure",
-      "Suddenly, after a significant event",
-      "Through contact with another person",
-      "By attaching itself to an existing memory",
-      "Quietly, without being noticed",
-      "It remains dormant until something activates it"
-    ]
-  },
-  {
-    heading: "MYCELIAL NETWORK",
-    answers: [
-      "One feeling branches into several others",
-      "Different memories become interconnected",
-      "Other people's emotions influence my own",
-      "Some feelings compete for space",
-      "Certain experiences remain isolated",
-      "Connections form and disappear over time"
-    ]
-  },
-  {
-    heading: "DECOMPOSITION",
-    answers: [
-      "It becomes a distant memory",
-      "It transforms into another feeling",
-      "It leaves traces in future experiences",
-      "It returns under familiar conditions",
-      "It gradually loses its influence",
-      "It creates space for something new"
-    ]
-  }
-];
+sendButton.addEventListener("click", async () => {
+  if (!selected || isSending) return;
 
-function extractAnswers(body, heading) {
-  const escapedHeading = heading.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  isSending = true;
+  sendButton.disabled = true;
+  sendButton.textContent = "TRANSMITTING...";
 
-  const sectionPattern = new RegExp(
-    "###\\s*" + escapedHeading + "\\s*\\n([\\s\\S]*?)(?=\\n###\\s|$)",
-    "i"
-  );
+  confirmation.style.display = "none";
+  confirmation.classList.remove("error");
 
-  const match = body.match(sectionPattern);
-
-  if (!match) return [];
-
-  return match[1]
-    .split("\n")
-    .filter(line => /^\s*-\s*\[x\]/i.test(line))
-    .map(line => line.replace(/^\s*-\s*\[x\]\s*/i, "").trim());
-}
-
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, character => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#039;"
-  })[character]);
-}
-
-async function loadResults() {
-  const resultsContent = document.getElementById("resultsContent");
-
-  if (
-    GITHUB_OWNER === "YOUR_GITHUB_USERNAME" ||
-    GITHUB_REPO === "YOUR_REPOSITORY_NAME"
-  ) {
-    resultsContent.innerHTML =
-      '<p class="result-empty">Configure the GitHub repository settings to load results.</p>';
-    return;
-  }
-
-  resultsContent.innerHTML =
-    '<p class="result-empty">ACCESSING COLLECTIVE SPECIMEN RECORDS...</p>';
+  const templateParams = {
+    installation: "NECROVOLTIS LAB DAY 04",
+    weapon: selected + " — " + displayNames[selected],
+    symbolism: symbolism[selected],
+    timestamp: new Date().toLocaleString()
+  };
 
   try {
-    let issues = [];
-    let page = 1;
+    await emailjs.send(
+      EMAILJS_SERVICE_ID,
+      EMAILJS_TEMPLATE_ID,
+      templateParams
+    );
 
-    while (page <= 10) {
-      const url =
-        `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/issues` +
-        `?state=all&labels=${encodeURIComponent(ISSUE_LABEL)}` +
-        `&per_page=100&page=${page}`;
+    confirmation.textContent =
+      "VOTE TRANSMITTED. YOUR SELECTION HAS BEEN SENT TO THE LABORATORY. THANK YOU FOR THE CHAOS.";
 
-      const response = await fetch(url);
-
-      if (!response.ok) {
-        throw new Error("GitHub API returned " + response.status);
-      }
-
-      const batch = await response.json();
-
-      issues = issues.concat(
-        batch.filter(issue => !issue.pull_request)
-      );
-
-      if (batch.length < 100) break;
-
-      page++;
-    }
-
-    renderResults(issues);
+    confirmation.style.display = "block";
+    sendButton.textContent = "VOTE TRANSMITTED ✓";
 
   } catch (error) {
-    resultsContent.innerHTML =
-      '<p class="result-empty">RESULTS CONNECTION FAILED. CHECK REPOSITORY SETTINGS AND PUBLIC ACCESS.</p>';
+    console.error("EmailJS submission error:", error);
 
-    console.error(error);
+    confirmation.textContent =
+      "TRANSMISSION FAILED. YOUR VOTE WAS NOT CONFIRMED. PLEASE TRY AGAIN.";
+
+    confirmation.style.display = "block";
+    confirmation.classList.add("error");
+
+    sendButton.disabled = false;
+    sendButton.textContent = "RETRY MY VOTE ✳";
+
+  } finally {
+    isSending = false;
   }
-}
-
-function renderResults(issues) {
-  const resultsContent = document.getElementById("resultsContent");
-
-  let totalSubmissions = 0;
-
-  const counts = QUESTIONS.map(question =>
-    question.answers.map(answer => ({
-      answer,
-      count: 0
-    }))
-  );
-
-  issues.forEach(issue => {
-    const body = issue.body || "";
-
-    QUESTIONS.forEach((question, questionIndex) => {
-      const selected = extractAnswers(body, question.heading);
-
-      if (questionIndex === 0 && selected.length > 0) {
-        totalSubmissions++;
-      }
-
-      selected.forEach(answer => {
-        const entry = counts[questionIndex].find(
-          item => item.answer === answer
-        );
-
-        if (entry) entry.count++;
-      });
-    });
-  });
-
-  let html =
-    `<p class="intro">TOTAL SUBMISSIONS: <strong>${totalSubmissions}</strong></p>`;
-
-  QUESTIONS.forEach((question, questionIndex) => {
-    html += `<div class="result-row"><div class="section-label">${escapeHTML(question.heading)}</div>`;
-
-    counts[questionIndex].forEach(item => {
-      const percentage = totalSubmissions > 0
-        ? Math.round(item.count / totalSubmissions * 100)
-        : 0;
-
-      html += `
-        <div class="result-row">
-          <div class="result-heading">
-            <span>${escapeHTML(item.answer)}</span>
-            <span>${item.count}</span>
-          </div>
-          <div class="result-track">
-            <div class="result-fill" style="width:${percentage}%"></div>
-          </div>
-        </div>
-      `;
-    });
-
-    html += `</div>`;
-  });
-
-  if (totalSubmissions === 0) {
-    html =
-      '<p class="result-empty">NO VALID SUBMISSIONS FOUND YET.</p>';
-  }
-
-  resultsContent.innerHTML = html;
-
-  document.getElementById("refreshNotice").textContent =
-    "LAST UPDATED: " + new Date().toLocaleTimeString() +
-    " // AUTOMATIC REFRESH EVERY 5 MINUTES";
-}
-
-/* Initialize. */
-updateSelectionCounts();
-updateCountdown();
-
-setInterval(updateCountdown, 1000);
-
-/* Results refresh only after the event deadline. */
-setInterval(() => {
-  if (Date.now() >= END_TIME) {
-    loadResults();
-  }
-}, 5 * 60 * 1000);
+});
 </script>
 
 </body>
